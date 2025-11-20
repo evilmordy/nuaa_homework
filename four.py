@@ -140,9 +140,10 @@ def main():
     # 3. 评估模型
     y_pred_tra = wang_luo.predict(x_tra)
     y_pred_test = wang_luo.predict(x_test)
-    wang_luo.evaluate(y_tra, y_pred_tra)
-    
-    # 创建pic目录（如果不存在）
+
+    mse, rmse, r2 = wang_luo.evaluate(y_test, y_pred_test)
+    print([mse,rmse,r2])
+
     Path('f:\\pycharm\\vision\\homework\\pic').mkdir(parents=True, exist_ok=True)
     
     draw(wang_luo)
